@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instrument No. 02 — Mass &amp; Metabolism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="room" data-face="bmi">
+
+  <!-- ===== Top plate: instrument header ===== -->
+  <header class="plate">
+    <div class="plate-left">
+      <span class="serial">Made by Tahmid Hossain</span>
+      <h1 class="title">Mass &amp; Metabolism<br>Instrument</h1>
+    </div>
+    <div class="plate-right">
+      <p class="manual-note">Two gauges, one body.<br>Flip the panel to switch readings.</p>
+    </div>
+  </header>
+
+  <!-- ===== The Switch — physical toggle between faces ===== -->
+  <div class="switch-housing">
+    <button class="switch" id="faceSwitch" aria-label="Flip instrument panel" type="button">
+      <span class="switch-track">
+        <span class="switch-knob"></span>
+      </span>
+      <span class="switch-labels">
+        <span class="switch-label" data-target="bmi">BODY&nbsp;/&nbsp;BMI</span>
+        <span class="switch-label" data-target="bmr">FIRE&nbsp;/&nbsp;BMR</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- ===== The flipping instrument card ===== -->
+  <main class="card-stage">
+    <div class="card" id="flipCard">
+
+      <!-- FRONT FACE — BMI (The Scale) -->
+      <section class="face face-front" data-face-name="bmi" aria-label="BMI gauge, the Scale">
+        <div class="face-inner theme-slate">
+
+          <div class="face-header">
+            <span class="eyebrow">FACE I — THE SCALE</span>
+            <h2 class="face-title">Body Mass Index</h2>
+            <p class="face-sub">Mass relative to height. A shape reading, not a verdict.</p>
+          </div>
+
+          <div class="gauge-zone">
+            <svg id="gaugeBMI" class="gauge" viewBox="0 0 320 200" aria-hidden="true">
+              <!-- arcs drawn by JS -->
+            </svg>
+            <div class="readout">
+              <span class="readout-value" id="bmiValue">—</span>
+              <span class="readout-unit">kg/m²</span>
+              <span class="readout-tag" id="bmiTag">awaiting input</span>
+            </div>
+          </div>
+
+          <form class="controls" id="bmiForm" autocomplete="off">
+            <div class="unit-toggle" role="group" aria-label="Unit system">
+              <button type="button" class="unit-btn is-active" data-units="metric">metric</button>
+              <button type="button" class="unit-btn" data-units="imperial">imperial</button>
+            </div>
+
+            <div class="field-row metric-fields">
+              <label class="field">
+                <span class="field-label">height <span class="field-unit">cm</span></span>
+                <input type="number" inputmode="decimal" id="bmiHeightCm" placeholder="170" min="50" max="260" step="0.1">
+              </label>
+              <label class="field">
+                <span class="field-label">weight <span class="field-unit">kg</span></span>
+                <input type="number" inputmode="decimal" id="bmiWeightKg" placeholder="68" min="20" max="350" step="0.1">
+              </label>
+            </div>
+
+            <div class="field-row imperial-fields" hidden>
+              <label class="field">
+                <span class="field-label">height <span class="field-unit">ft</span></span>
+                <input type="number" inputmode="decimal" id="bmiHeightFt" placeholder="5" min="2" max="8" step="1">
+              </label>
+              <label class="field">
+                <span class="field-label">&nbsp; <span class="field-unit">in</span></span>
+                <input type="number" inputmode="decimal" id="bmiHeightIn" placeholder="7" min="0" max="11" step="0.1">
+              </label>
+              <label class="field">
+                <span class="field-label">weight <span class="field-unit">lb</span></span>
+                <input type="number" inputmode="decimal" id="bmiWeightLb" placeholder="150" min="40" max="700" step="0.1">
+              </label>
+            </div>
+
+            <p class="field-error" id="bmiError" role="alert"></p>
+          </form>
+
+          <div class="scale-key" aria-hidden="true">
+            <span class="key-item" data-zone="under">under</span>
+            <span class="key-item" data-zone="ok">in range</span>
+            <span class="key-item" data-zone="over">over</span>
+            <span class="key-item" data-zone="obese">high</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- BACK FACE — BMR (The Furnace) -->
+      <section class="face face-back" data-face-name="bmr" aria-label="BMR gauge, the Furnace">
+        <div class="face-inner theme-ember">
+
+          <div class="face-header">
+            <span class="eyebrow">FACE II — THE FURNACE</span>
+            <h2 class="face-title">Basal Metabolic Rate</h2>
+            <p class="face-sub">Energy your body burns at rest, doing absolutely nothing.</p>
+          </div>
+
+          <div class="gauge-zone">
+            <svg id="gaugeBMR" class="gauge" viewBox="0 0 320 200" aria-hidden="true">
+              <!-- arcs drawn by JS -->
+            </svg>
+            <div class="readout">
+              <span class="readout-value" id="bmrValue">—</span>
+              <span class="readout-unit">kcal / day</span>
+              <span class="readout-tag" id="bmrTag">awaiting input</span>
+            </div>
+          </div>
+
+          <form class="controls" id="bmrForm" autocomplete="off">
+            <div class="sex-toggle" role="group" aria-label="Biological sex for formula">
+              <button type="button" class="sex-btn is-active" data-sex="female">female</button>
+              <button type="button" class="sex-btn" data-sex="male">male</button>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span class="field-label">age <span class="field-unit">yrs</span></span>
+                <input type="number" inputmode="numeric" id="bmrAge" placeholder="29" min="10" max="100" step="1">
+              </label>
+              <label class="field">
+                <span class="field-label">height <span class="field-unit">cm</span></span>
+                <input type="number" inputmode="decimal" id="bmrHeight" placeholder="170" min="50" max="260" step="0.1">
+              </label>
+              <label class="field">
+                <span class="field-label">weight <span class="field-unit">kg</span></span>
+                <input type="number" inputmode="decimal" id="bmrWeight" placeholder="68" min="20" max="350" step="0.1">
+              </label>
+            </div>
+
+            <label class="activity-field">
+              <span class="field-label">daily activity</span>
+              <select id="bmrActivity">
+                <option value="1.2">still — desk-bound, little movement</option>
+                <option value="1.375" selected>light — a few walks, light chores</option>
+                <option value="1.55">moderate — exercise 3–5×/week</option>
+                <option value="1.725">driven — hard training most days</option>
+                <option value="1.9">relentless — physical job + training</option>
+              </select>
+            </label>
+
+            <p class="field-error" id="bmrError" role="alert"></p>
+          </form>
+
+          <div class="tdee-strip">
+            <span class="tdee-label">with activity factored in, total daily burn</span>
+            <span class="tdee-value" id="tdeeValue">—</span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="ledger">
+    <p>Readings are estimates from population formulas (WHO BMI bands; Mifflin–St Jeor for BMR) — not a diagnosis. Built bodies vary; talk to a clinician for anything that matters.</p>
+    <div class="th">
+      <h4>
+        <!--Tab to edit-->
+        All right reserve by Tahmid Hossain 
+      </h4>
+    </div>
+  </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
